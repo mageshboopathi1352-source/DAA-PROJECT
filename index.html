@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Activity Scheduler | Greedy Algorithm</title>
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css">
+  </head>
+  <body>
+    <div class="app-container">
+      <header>
+        <div class="header-content">
+          <h1>Activity Scheduler</h1>
+          <p class="subtitle">Activity Selection Problem via Greedy Algorithm</p>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </header>
+
+      <main>
+        <div class="grid-layout">
+          <!-- Input Card -->
+          <section class="card input-section">
+            <h2>Add Activity</h2>
+            <form id="activity-form">
+              <div class="input-group">
+                <label for="start-time">Start Time</label>
+                <input type="number" id="start-time" placeholder="e.g. 1" min="0" required>
+              </div>
+              <div class="input-group">
+                <label for="end-time">End Time</label>
+                <input type="number" id="end-time" placeholder="e.g. 4" min="1" required>
+              </div>
+              <button type="submit" class="btn primary-btn">Add Activity</button>
+            </form>
+            <div id="form-error" class="error-msg"></div>
+
+            <div class="actions">
+              <button id="calculate-btn" class="btn secondary-btn" disabled>Optimize Schedule</button>
+              <button id="clear-btn" class="btn text-btn">Clear All</button>
+            </div>
+          </section>
+
+          <!-- Activities Table -->
+          <section class="card table-section">
+            <h2>Activities List</h2>
+            <div class="table-container">
+              <table id="activities-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="activities-body">
+                  <tr class="empty-row"><td colspan="4">No activities added yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Visualization Section -->
+        <section class="card viz-section" id="visualization-section" style="display: none;">
+          <div class="viz-header">
+            <h2>Schedule Visualization</h2>
+            <div class="status-badge" id="algo-status">Sorted by End Time</div>
+          </div>
+          
+          <div class="gantt-container">
+            <div class="gantt-labels" id="gantt-labels"></div>
+            <div class="gantt-chart" id="gantt-chart"></div>
+            <div class="gantt-timeline" id="gantt-timeline"></div>
+          </div>
+          
+          <div class="viz-controls">
+            <button id="prev-step" class="btn icon-btn" disabled>&larr; Prev</button>
+            <span id="step-counter">Step 0 / 0</span>
+            <button id="next-step" class="btn icon-btn" disabled>Next &rarr;</button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
